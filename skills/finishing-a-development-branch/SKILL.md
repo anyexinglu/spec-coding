@@ -9,7 +9,9 @@ description: Use when implementation is complete, all tests pass, and you need t
 
 通过呈现清晰的选项并处理所选工作流，引导完成开发工作。
 
-**核心原则：** 验证测试 → 检测环境 → 呈现选项 → 执行选择 → 清理。
+**核心原则：** 验证测试 → 收尾检查 → 检测环境 → 呈现选项 → 执行选择 → 清理。
+
+**档位跳过：** **瞬时/轻量**简单需求，且当前不在待合并的 feature branch 上时，**不要**调用本 skill，也不要呈现四选项菜单——`verification-before-completion` 后一句交付摘要即可。在 feature branch 上收尾时仍调用本 skill。
 
 **开始时宣布：** "我正在使用 finishing-a-development-branch skill 来完成这项工作。"
 
@@ -35,7 +37,22 @@ Cannot proceed with merge/PR until tests pass.
 
 停止。不要继续到步骤 2。
 
-**如果测试通过：** 继续到步骤 2。
+**如果测试通过：** 继续到步骤 1.5。
+
+### 步骤 1.5：收尾检查
+
+**中等及以上档位**（或人类伙伴要求时），在呈现选项之前回答：
+
+- 是否满足验收标准？
+- 验证命令是什么，结果是什么？
+- 是否有浏览器、截图、trace、日志或 CI 证据？
+- 是否存在未解决风险？
+- 是否需要更新长期文档、runbook、API 文档或监控说明？
+- 是否需要回写 PRD、issue 或 release note？
+
+**复杂（full）档位**额外确认上线 gate（若适用）：preview、灰度、监控、回滚方案是否就绪。
+
+逐项简要汇报。有未解决风险时说明，不要假装完成。
 
 ### 步骤 2：检测环境
 

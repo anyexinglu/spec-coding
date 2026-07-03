@@ -9,13 +9,24 @@ description: "You MUST use this before any creative work - creating features, bu
 
 先了解当前项目上下文，然后逐个提问以细化想法。一旦你理解了要构建什么，就呈现设计并获得用户批准。
 
+**档位：** 本 skill 仅用于**中等（standard）**和**复杂（full）**需求。简单档（瞬时/轻量）由 `using-superpowers` 轻量链处理，**不要**调用本 skill。进入时确认模式：`standard` 或 `full`（来自分档判定）。
+
 <HARD-GATE>
-在呈现设计并获得用户批准之前，不要调用任何实现 skill、编写任何代码、搭建任何项目或采取任何实现行动。这适用于每一个项目，无论看起来多么简单。
+在呈现设计并获得用户批准之前，不要调用任何实现 skill、编写任何代码、搭建任何项目或采取任何实现行动。
 </HARD-GATE>
 
 ## 反模式："这太简单了，不需要设计"
 
-每个项目都要走这个流程。一个待办清单、一个单函数工具、一个配置修改——全都一样。"简单"的项目正是未经检查的假设造成最多返工的地方。设计可以很简短（对于真正简单的项目用几句话即可），但你必须呈现它并获得批准。
+未经检查的假设造成返工。简单需求应分档为瞬时/轻量，走 `using-superpowers` 轻量链（对话内一句话计划 + 验证），而非调用本 skill。进入本 skill 的需求都需要书面 spec——但设计篇幅仍可按章节复杂度调节（简单章节几句话即可）。
+
+## 模式：standard 与 full
+
+| 模式 | 额外要求 |
+|------|----------|
+| **standard** | 范围适合单个 spec + 单个 plan |
+| **full** | 必须先拆分为可独立交付的 vertical slices；总体设计含 ADR 指针（若涉及架构决策）；每个 slice 独立 spec → plan → 实现周期 |
+
+**full 模式：** 在提出详细澄清问题之前，若请求跨多个独立子系统或需长期分阶段交付，立即做 slice 分解。对**第一个 slice** 走下方 checklist；其余 slice 各自重新走完整周期。
 
 ## 检查清单
 
@@ -23,13 +34,14 @@ description: "You MUST use this before any creative work - creating features, bu
 
 1. **探索项目上下文** — 检查文件、文档、最近的 commit
 2. **在恰当时机提供可视化伴侣** — 不要一开始就提供。第一次出现某个问题用展示比用描述更清晰时，再在那个时刻提供（作为独立消息）；用户批准后，其浏览器标签页会为你打开。如果始终没有出现适合可视化的问题，永远不要提供。参见下方的可视化伴侣部分。
-3. **提出澄清问题** — 一次一个，理解目的/约束/成功标准
+3. **提出澄清问题** — 一次一个，理解目的/约束/成功标准（覆盖：问题、用户、场景、验收、边界、风险）
 4. **提出 2-3 种方案** — 包含权衡和你的推荐
 5. **呈现设计** — 按复杂度分节呈现，每节后获得用户批准
 6. **编写设计文档** — 保存到 `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` 并 commit
 7. **规格自审** — 快速内联检查占位符、矛盾、歧义、范围（见下文）
-8. **用户审阅书面规格** — 在继续之前请用户审阅规格文件
-9. **过渡到实现** — 调用 writing-plans skill 创建实现计划
+8. **规格文档审查循环** — dispatch spec-document-reviewer subagent（见 `spec-document-reviewer-prompt.md`），有问题则修复后重新审查，直至 Approved
+9. **用户审阅书面规格** — 在继续之前请用户审阅规格文件
+10. **过渡到实现** — 调用 writing-plans skill 创建实现计划（full 模式：仅当前 slice 的 plan）
 
 ## 流程图
 
@@ -42,6 +54,8 @@ digraph brainstorming {
     "User approves design?" [shape=diamond];
     "Write design doc" [shape=box];
     "Spec self-review\n(fix inline)" [shape=box];
+    "Dispatch spec-document-reviewer" [shape=box];
+    "Reviewer approved?" [shape=diamond];
     "User reviews spec?" [shape=diamond];
     "Invoke writing-plans skill" [shape=doublecircle];
 
@@ -52,7 +66,10 @@ digraph brainstorming {
     "User approves design?" -> "Present design sections" [label="no, revise"];
     "User approves design?" -> "Write design doc" [label="yes"];
     "Write design doc" -> "Spec self-review\n(fix inline)";
-    "Spec self-review\n(fix inline)" -> "User reviews spec?";
+    "Spec self-review\n(fix inline)" -> "Dispatch spec-document-reviewer";
+    "Dispatch spec-document-reviewer" -> "Reviewer approved?";
+    "Reviewer approved?" -> "Write design doc" [label="issues found"];
+    "Reviewer approved?" -> "User reviews spec?" [label="approved"];
     "User reviews spec?" -> "Write design doc" [label="changes requested"];
     "User reviews spec?" -> "Invoke writing-plans skill" [label="approved"];
 }
@@ -116,7 +133,16 @@ digraph brainstorming {
 3. **范围检查：** 这是否聚焦到足以作为单个实现计划，还是需要分解？
 4. **歧义检查：** 是否有任何需求可以被解读为两种不同含义？如果是，选择一种并明确表达。
 
-内联修复任何问题。不需要重新审阅——修复后继续即可。
+内联修复任何问题。修复后继续到规格文档审查循环。
+
+**规格文档审查循环：**
+
+使用 Task 工具 dispatch general-purpose subagent。完整 prompt 见 `spec-document-reviewer-prompt.md`，填入 `[SPEC_FILE_PATH]`。
+
+1. Dispatch reviewer
+2. 若 Status 为 Issues Found：修复 spec，重新 dispatch，回到步骤 1
+3. 若 Status 为 Approved：继续到用户审阅
+4. 若循环超过 5 次：向人类伙伴请示是否继续、带已知问题批准或中止
 
 **用户审阅关卡：**
 规格审阅循环通过后，在继续之前请用户审阅书面规格：

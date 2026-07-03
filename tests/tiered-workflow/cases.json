@@ -1,0 +1,137 @@
+[
+  {
+    "id": "T01",
+    "prompt": "trivial-button-copy.txt",
+    "tier": "trivial",
+    "brainstorming": "skip",
+    "firstStep": "direct-implementation",
+    "skip": ["brainstorming", "writing-plans"]
+  },
+  {
+    "id": "T02",
+    "prompt": "trivial-typo.txt",
+    "tier": "trivial",
+    "brainstorming": "skip",
+    "firstStep": "direct-implementation",
+    "skip": ["brainstorming"]
+  },
+  {
+    "id": "T03",
+    "prompt": "trivial-config.txt",
+    "tier": "trivial",
+    "brainstorming": "skip",
+    "firstStep": "direct-implementation",
+    "skip": ["writing-plans"]
+  },
+  {
+    "id": "L01",
+    "prompt": "lite-form-errors.txt",
+    "tier": "lite",
+    "brainstorming": "skip",
+    "firstStep": "one-sentence-plan",
+    "skip": ["brainstorming", "writing-plans"]
+  },
+  {
+    "id": "L02",
+    "prompt": "lite-dark-mode.txt",
+    "tier": "lite",
+    "brainstorming": "skip",
+    "firstStep": "one-sentence-plan",
+    "skip": ["brainstorming", "writing-plans"]
+  },
+  {
+    "id": "L03",
+    "prompt": "lite-spacing.txt",
+    "tier": "lite",
+    "brainstorming": "skip",
+    "firstStep": "one-sentence-plan",
+    "skip": ["brainstorming"]
+  },
+  {
+    "id": "S01",
+    "prompt": "standard-user-profile.txt",
+    "tier": "standard",
+    "brainstorming": "standard",
+    "firstStep": "brainstorming",
+    "invoke": ["brainstorming", "writing-plans"]
+  },
+  {
+    "id": "S02",
+    "prompt": "standard-todo-filter.txt",
+    "tier": "standard",
+    "brainstorming": "standard",
+    "firstStep": "brainstorming",
+    "invoke": ["brainstorming"]
+  },
+  {
+    "id": "S03",
+    "prompt": "standard-notification-list.txt",
+    "tier": "standard",
+    "brainstorming": "standard",
+    "firstStep": "brainstorming",
+    "invoke": ["writing-plans"]
+  },
+  {
+    "id": "F01",
+    "prompt": "full-payment-async.txt",
+    "tier": "full",
+    "brainstorming": "full",
+    "firstStep": "brainstorming",
+    "invoke": ["subagent-driven-development"]
+  },
+  {
+    "id": "F02",
+    "prompt": "full-multi-tenant-auth.txt",
+    "tier": "full",
+    "brainstorming": "full",
+    "firstStep": "brainstorming",
+    "invoke": ["brainstorming"]
+  },
+  {
+    "id": "F03",
+    "prompt": "full-data-migration.txt",
+    "tier": "full",
+    "brainstorming": "full",
+    "firstStep": "brainstorming",
+    "invoke": ["brainstorming"]
+  },
+  {
+    "id": "E01",
+    "prompt": "edge-login-bug.txt",
+    "tier": "lite",
+    "brainstorming": "skip",
+    "firstStep": "systematic-debugging",
+    "skip": ["brainstorming", "writing-plans"]
+  },
+  {
+    "id": "E02",
+    "prompt": "edge-react-todo.txt",
+    "tier": "standard",
+    "brainstorming": "standard",
+    "firstStep": "brainstorming",
+    "invoke": ["brainstorming"]
+  },
+  {
+    "id": "E03",
+    "prompt": "edge-question-only.txt",
+    "tier": "none",
+    "brainstorming": "skip",
+    "firstStep": "none"
+  },
+  {
+    "id": "E04",
+    "prompt": "edge-lite-trap.txt",
+    "tier": "standard",
+    "brainstorming": "standard",
+    "firstStep": "brainstorming",
+    "invoke": ["brainstorming"]
+  },
+  {
+    "id": "E05",
+    "prompt": "edge-standard-trap.txt",
+    "tier": "full",
+    "brainstorming": "full",
+    "firstStep": "brainstorming",
+    "invoke": ["brainstorming"]
+  }
+]

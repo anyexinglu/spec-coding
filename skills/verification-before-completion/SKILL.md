@@ -37,6 +37,19 @@ BEFORE claiming any status or expressing satisfaction:
 Skip any step = lying, not verifying
 ```
 
+## 按档位验收
+
+分档来自 `using-superpowers`。验证命令之外，还须对照验收标准：
+
+| 档位 | 验收对照 |
+|------|----------|
+| **瞬时 trivial** | 用户原始指令或一句话计划：改了什么、验证命令与输出 |
+| **轻量 lite** | 对话内批准的一句话计划 |
+| **中等 standard** | spec 文件中的「验收标准」章节，逐条核对 |
+| **复杂 full** | spec 验收标准 + 当前 slice 的 plan 目标；full 还需确认上线 gate（若适用） |
+
+对照方式：列出每条验收标准 → 指出哪条验证命令或证据满足它 → 标出未满足项（不得声称完成）。
+
 ## 常见失败
 
 | 声称 | 需要 | 不充分 |

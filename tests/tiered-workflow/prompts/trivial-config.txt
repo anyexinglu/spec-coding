@@ -1,0 +1,1 @@
+把 `.eslintrc` 里的 `no-console` 规则从 `error` 改成 `warn`，只改这一条。

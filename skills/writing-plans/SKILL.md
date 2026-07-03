@@ -9,6 +9,8 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 编写全面的实现计划，假设工程师对我们的代码库零上下文且品味堪忧。记录他们需要知道的一切：每个任务要触及哪些文件、代码、测试、可能需要检查的文档、如何测试它。以小颗粒度任务的形式给出整个计划。DRY。YAGNI。TDD。频繁 commit。
 
+**档位：** 仅用于**中等（standard）**和**复杂（full）**需求。简单档（瞬时/轻量）**不调用**本 skill。full 模式下每个 vertical slice 各写一份 plan。
+
 假设他们是熟练的开发者，但几乎不了解我们的工具集或问题域。假设他们不太懂良好的测试设计。
 
 **开始时宣布：** "我正在使用 writing-plans skill 来创建实现计划。"
@@ -56,6 +58,12 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
+
+**Tier:** standard | full
+
+**Slice:** [slice name if full mode; omit or "N/A" for standard]
+
+**Spec:** [path to spec document this plan implements]
 
 **Architecture:** [2-3 sentences about approach]
 
@@ -146,7 +154,20 @@ git commit -m "feat: add specific feature"
 
 **3. 类型一致性：** 你在后续任务中使用的类型、方法签名和属性名是否与早期任务中定义的匹配？任务 3 中叫 `clearLayers()` 的函数在任务 7 中变成 `clearFullLayers()` 就是 bug。
 
-如果你发现问题，内联修复。无需重新审查——修复后继续即可。如果你发现没有任务的规格需求，添加该任务。
+如果你发现问题，内联修复。修复后继续到计划文档审查循环。如果你发现没有任务的规格需求，添加该任务。
+
+## 计划文档审查循环
+
+写完完整计划并完成自审后，dispatch plan-document-reviewer subagent。完整 prompt 见 `plan-document-reviewer-prompt.md`，填入 `[PLAN_FILE_PATH]` 和 `[SPEC_FILE_PATH]`。
+
+使用 Task 工具 dispatch general-purpose subagent。
+
+1. Dispatch reviewer
+2. 若 Status 为 Issues Found：修复 plan，重新 dispatch，回到步骤 1
+3. 若 Status 为 Approved：继续到执行交接
+4. 若循环超过 5 次：向人类伙伴请示
+
+**full 模式：** 每个 slice 的 plan 各自走一遍审查循环，全部 Approved 后再进入执行。
 
 ## 执行交接
 
@@ -163,7 +184,9 @@ git commit -m "feat: add specific feature"
 **如果选择 Subagent 驱动：**
 - **必需的子 skill：** 使用 superpowers:subagent-driven-development
 - 每个任务一个全新 subagent + 两阶段审查
+- **full 模式默认选此项**
 
 **如果选择内联执行：**
 - **必需的子 skill：** 使用 superpowers:executing-plans
 - 带审查检查点的批量执行
+- **standard 模式默认选此项**
