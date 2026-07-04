@@ -1,5 +1,12 @@
 # Superpowers — 贡献者指南
 
+## 本地工作约束
+
+- 与本地使用者协作时，所有计划、说明、评审和交付反馈默认使用中文。
+- 任何改动优先遵循最小改动原则：先证明必要性，再选择影响面最小、可验证、可回滚的方案。
+- 需要落地需求时，先按简单、中等、复杂三档选择流程（`skills/using-superpowers/SKILL.md` §需求分档），避免把轻量需求套进重流程；完整说明见 `docs/superpowers/specs/2026-07-03-local-p2c-tiered-workflow-design.md`。改分档规则后跑 `./tests/tiered-workflow/run-all.sh`（仅需 bash + node）。
+- 若这些本地约束与上游贡献要求冲突，以上游贡献要求为准，并在行动前说明冲突。
+
 ## 如果你是 AI Agent
 
 停下。在做任何事之前先阅读本节。

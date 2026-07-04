@@ -1,0 +1,1 @@
+README 第 12 行有个 typo，把 `teh` 改成 `the`。
